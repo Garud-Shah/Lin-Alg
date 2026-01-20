@@ -1,0 +1,456 @@
+% Packages
+    \usepackage[usenames,dvipsnames,svgnames]{xcolor}
+    \usepackage[shortlabels]{enumitem}
+    \usepackage{amsmath,amssymb,amsthm}
+    \usepackage{asymptote}
+    \usepackage[colorlinks]{hyperref}
+    \usepackage{extarrows,pgffor}
+    \usepackage{microtype}
+    \usepackage{bm}
+    \usepackage{mathtools}
+    \usepackage[11pt]{moresize}
+    \usepackage{listings}
+    \usepackage[headsepline]{scrlayer-scrpage}
+    \usepackage{thmtools}
+    % graphicx
+        \usepackage{graphicx}
+        \graphicspath{./}
+    % @ is a letter
+    \makeatletter
+        \let\l@origchapter\l@chapter
+        \usepackage{amsfonts}
+        \usepackage{tikz}
+        \usepackage[framemethod=TikZ]{mdframed}
+    \makeatother
+    % pifont
+        \usepackage{titlesec}
+        \usepackage{pifont}
+        \providecommand{\cmark}{\ding{51}} 
+        \providecommand{\xmark}{\ding{55}}
+    % table of contents settings
+        \usepackage{tocloft}
+        \setlength\cftpartnumwidth{4em}
+        \setlength\cftsecnumwidth{3em}
+        \setlength\cftsubsecnumwidth{3.5em}
+        \setcounter{tocdepth}{10}
+        \setcounter{secnumdepth}{10}
+% Sets
+    \providecommand{\CC}{\mathbb C}
+    \providecommand{\FF}{\mathbb F}
+    \providecommand{\NN}{\mathbb N}
+    \providecommand{\QQ}{\mathbb Q}
+    \providecommand{\RR}{\mathbb R}
+    \providecommand{\ZZ}{\mathbb Z}
+% Calculus
+    \providecommand{\del}{\partial}
+    \providecommand{\ddx}[1]{\frac{d^{#1}}{dx^{#1}}}
+    \providecommand{\delpr}[2]{\frac{\del^{#1}}{\del {#2}^{#1}}}
+% Vectors
+    \providecommand{\vc}[1]{\overrightarrow{\bm{#1}}}
+    \providecommand{\vcfunc}[2][t]{\overrightarrow{\bm{#2}}(#1)}
+    \providecommand{\mag}[1]{\left \lVert #1 \right \rVert}
+    \providecommand{\magvc}[1]{\left\lVert\overrightarrow{\bm{#1}}\right\rVert}
+    \providecommand{\vcnorm}[1]{\hat{\bm{#1}}}
+    \providecommand{\vcompthree}[3]{\begin{bmatrix}#1 \\ #2 \\ #3\end{bmatrix}}
+    \newcommand{\compvec}[1]{%
+        \begin{bmatrix}
+            #1
+        \end{bmatrix}
+    }
+    \newcommand{\compvechat}[1]{%
+        \hat{\begin{bmatrix}
+            #1
+        \end{bmatrix}}
+    }
+    \providecommand{\vcthreen}[3]{\hat{\begin{bmatrix}#1 \\ #2 \\ #3\end{bmatrix}}}
+    \providecommand{\vcomptwo}[2]{\begin{bmatrix}#1 \\ #2\end{bmatrix}}
+    \renewcommand{\dot}{\bullet}
+    \providecommand{\cross}{\times}
+% Number Theory
+    \providecommand{\legendre}[2]{\left(\frac{#1}{#2}\right)}
+    \providecommand{\degendre}[2]{\left(\dfrac{#1}{#2}\right)}
+    \DeclareMathOperator{\lcm}{lcm}
+    \DeclareMathOperator{\ord}{ord}
+% Group / Galois Theory
+    \DeclareMathOperator{\Aut}{Aut}
+    \DeclareMathOperator{\Ker}{Ker}
+    \DeclareMathOperator{\Fix}{Fix}   
+    \DeclareMathOperator{\Gal}{Gal}   
+    \DeclareMathOperator{\sgn}{sgn}  
+    \DeclareMathOperator{\Stab}{Stab}   
+    \renewcommand{\Im}{Im}
+% Games
+    \renewcommand{\L}{{\color{red}{L}}\color{black}}
+    \providecommand{\D}{{\color{blue}{D}}\color{black}}
+    \providecommand{\W}{{\color{ForestGreen}{W}}\color{black}}
+% Unnumbered Header
+    \providecommand{\header}[1]{
+        \\~\\
+        {
+            \textcolor{TealBlue!70!Blue}
+            {
+                \sffamily
+                \textbf{#1}
+            }
+        }
+        \\~\\
+    }
+% Stuff For Wrtitting Proofs
+    % Contradiction
+        \providecommand{\PrcContra}{\textcolor{red}{\textbf{Proceed by contradiction.\\}}}
+        \providecommand{\ForContra}{\textcolor{red}{\textbf{For the sake of contradiction, }}}
+        \providecommand{\Contra}{\textcolor{red}{\textbf{contradiction.}}}
+    % Induction
+        
+        \providecommand{\PrcID}{\textcolor{blue}{\textbf{\sffamily Proceed by induction. \sffamily}}}
+        \providecommand{\BaseID}{\textcolor{purple}{\textbf{\\~\\ \sffamily Base Case. \sffamily}}}
+        \providecommand{\HypID}{\textcolor{purple}{\textbf{\\~\\ \sffamily Inductive Hypothesis. \sffamily}}}
+        \providecommand{\StepID}{\textcolor{purple}{\textbf{\\~\\ \sffamily Inductive Step. \sffamily}}}
+        \providecommand{\proofinduct}[4]{
+            {\textcolor{blue}{\textbf{\sffamily Proceed by induction on #1. \sffamily}}}
+            \BaseID #2 
+            \HypID #3 
+            \StepID #4
+        }
+
+    % Yes and No
+        % No
+            \providecommand{\No}{\textcolor{red}{\textbf{No.}}}
+            \providecommand{\n}{\textcolor{red}{\textbf{\xmark}}}
+        % Yes
+            \providecommand{\Yes}{\textcolor{ForestGreen}{\textbf{Yes.}}}
+            \providecommand{\y}{\textcolor{ForestGreen}{\textbf{\cmark}}}
+% Geometry
+    \providecommand{\deg}{^\circ}
+    \providecommand{\tarc}{\mbox{\large$\frown$}}
+    \providecommand{\arc}[1]{\stackrel{\tarc}{#1}}
+    \providecommand{\TG}{\triangle}
+\reversemarginpar
+%BOX STYLES
+    % Blue Box
+    \mdfdefinestyle{mdbluebox}{roundcorner=10pt,
+        innerbottommargin=9pt,
+        linecolor=blue,
+        backgroundcolor=TealBlue!5,
+        linewidth=1pt,
+        nobreak=true,
+    }
+    \declaretheoremstyle[
+        headfont=\sffamily\bfseries\color{MidnightBlue},
+        mdframed={style=mdbluebox},
+        headpunct={\\[3pt]},
+        postheadspace=0pt,
+    ]{thmbluebox}
+    \mdfdefinestyle{mdorangebox}{
+        backgroundcolor=Orange!5,linewidth=1pt,
+        linecolor=Orange!70!Black,
+        rightline=true,
+        leftline=true, 
+        topline=true,
+        bottomline=true,
+    }
+    \declaretheoremstyle[
+        headfont=\bfseries\sffamily\color{Orange!50!Black},
+        mdframed={style=mdorangebox},
+        headpunct={ --- },
+    ]{thmorangebox}
+    \mdfdefinestyle{mdgreenbox}{
+        linecolor=ForestGreen,
+        backgroundcolor=ForestGreen!5,
+        linewidth=1pt,
+        rightline=true,
+        leftline=true,
+        topline=true,
+        bottomline=true,
+    }
+    \declaretheoremstyle[
+        headfont=\bfseries\sffamily\color{ForestGreen!70!black},
+        mdframed={style=mdgreenbox},
+        headpunct={ --- },
+    ]{thmgreenbox}
+    \mdfdefinestyle{mdblackbox}{
+        linecolor=black,
+        backgroundcolor=RedViolet!5!gray!5,
+        linewidth=3pt,
+        rightline=false,
+        leftline=true,
+        topline=false,
+        bottomline=false,
+    }
+    \declaretheoremstyle[mdframed={style=mdblackbox}]{thmblackbox}
+    \mdfdefinestyle{mdredbox}{
+        frametitlefont=\bfseries,
+        innerbottommargin=8pt,
+        nobreak=true,
+        backgroundcolor=Salmon!5,
+        linecolor=RawSienna,
+    }
+    \declaretheoremstyle[
+        headfont=\bfseries\color{RawSienna},
+        mdframed={style=mdredbox},
+        headpunct={\\[3pt]},
+        postheadspace=0pt,
+    ]{thmredbox}
+    \mdfdefinestyle{mdyellowbox}{
+        linecolor=Gold,
+        backgroundcolor=Gold!20,
+        linewidth=2pt,
+        rightline=false,
+        leftline=true,
+        topline=false,
+        bottomline=false,
+    }
+    \declaretheoremstyle[
+        headfont=\bfseries\sffamily\color{Gold!70!black},
+        mdframed={style=mdyellowbox},
+        headpunct={ --- },
+    ]{thmyellowbox}
+    \mdfdefinestyle{mdbrownbox}{
+        roundcorner=10pt,
+        innerbottommargin=9pt,
+        linecolor=Brown!70!black,
+        linewidth=1pt,
+        backgroundcolor=Brown!5,
+    }
+    \declaretheoremstyle[headfont=\bfseries\sffamily\color{Brown},
+    mdframed={style=mdbrownbox},headpunct={\\[3pt]},postheadspace=0pt,]{thmbrownbox}
+% BOXED ENVIORMENTS
+    % Problem Enviorments
+        \declaretheorem[ % Numbered
+            style=thmredbox,
+            name=Problem,
+            numberwithin=section
+        ]{problem}
+        \declaretheorem[ % Unnumbered
+            style=thmredbox,
+            name=Problem,
+            numbered=no
+        ]{problem*}
+        \declaretheorem[ % Required
+            style=thmredbox,
+            name=Required Problem,
+            sibling=problem
+        ]{reqproblem}
+    % Solution
+        \declaretheorem[ % Numbered
+            style=thmgreenbox,
+            name=Solution,
+            sibling=theorem,
+            numberwithin=problem
+        ]{solution}
+        \declaretheorem[ % Unnumbered
+            style=thmgreenbox,
+            name=Solution,
+            numbered=no
+        ]{solution*}
+    % Theorem
+        \declaretheorem[ % Numbered
+            style=thmbluebox,
+            name=Theorem,
+            numberwithin=section,
+            numbered=yes
+        ]{theorem}
+        \declaretheorem[ % Unnumbered
+            style=thmbluebox,
+            name=Theorem,
+            numbered=no
+        ]{theorem*}
+    % Lemma
+        \declaretheorem[ % Vanilla
+            style=thmbluebox,
+            name=Lemma,
+            sibling=theorem,
+            numberwithin=problem
+        ]{lemma}
+        \declaretheorem[
+            style=thmbluebox,
+            name=Lemma,
+            sibling=theorem,
+            numberwithin=theorem
+        ]{lemmat}
+    % Claim
+        \declaretheorem[
+            style=thmyellowbox,
+            name=Claim,
+            sibling=theorem,
+            numberwithin=problem
+        ]{claim}
+        \declaretheorem[
+            style=thmyellowbox,
+            name=Claim,
+            sibling=theorem,
+            numberwithin=lemma
+        ]{claiml}
+        \declaretheorem[
+            style=thmyellowbox,
+            name=Claim,
+            numbered=no
+        ]{claim*}
+    % Remark
+        \declaretheorem[ % Numbered
+            style=thmblackbox,
+            name=Remark,
+            sibling=theorem,
+            numberwithin=subsection
+        ]{remark}
+        \declaretheorem[ % Numbered
+            style=thmblackbox,
+            name=Abuse,
+            sibling=theorem,
+            numberwithin=subsection
+        ]{abuse}
+        \declaretheorem[ % Unnumbered
+            style=thmblackbox,
+            name=Remark,
+            numbered=no
+        ]{remark*}
+    % Defintion
+        \declaretheorem[ % Vanilla
+            style=thmbrownbox,
+            name=Definition,
+            sibling=theorem,
+            numberwithin=section
+        ]{definition}
+    % Axiom
+        \declaretheorem[ % Vanilla
+            style=thmbrownbox,
+            name=Axiom,
+            sibling=theorem,
+            numberwithin=section
+        ]{axiom}
+        \declaretheorem[ % Vanilla
+            style=thmredbox,
+            name=Axiom,
+            sibling=theorem,
+            numberwithin=definition
+        ]{axiomdef}
+        \declaretheorem[ % Problem numberwithin
+            style=thmbrownbox,
+            name=Definition,
+            sibling=theorem,
+            numberwithin=problem
+        ]{definitionp}
+        \declaretheorem[ % Theorem numberwithin
+            style=thmbrownbox,
+            name=Definition,
+            sibling=theorem,
+            numberwithin=theorem
+        ]{definitiont}
+        \declaretheorem[ % Unnumbered
+            style=thmbrownbox,
+            name=Definition,
+            numbered=no
+        ]{definition*}
+        \declaretheorem[ % Unnumbered
+            style=thmorangebox,
+            name=Corollary,
+            numbered=no
+        ]{corollary}
+    % Example
+    \declaretheorem[style=thmyellowbox,name=Example,sibling=theorem]{example}
+    \declaretheorem[style=thmyellowbox,name=Example,numbered=no]{example*}
+    
+    \declaretheorem[style=thmbluebox,name=Lemma,numbered=no]{lemma*}
+    \declaretheorem[style=thmbluebox,name=Lemma,sibling=theorem,numberwithin=lemma]{lemmal}
+    \declaretheorem[style=thmyellowbox,name=Claim,sibling=theorem,numberwithin=solution]{claims}
+    \declaretheorem[style=thmbluebox,name=Lemma,sibling=theorem,numberwithin=solution]{lemmas}
+    \declaretheorem[style=thmorangebox,name=Example,sibling=theorem]{examples}
+    \declaretheorem[style=thmyellowbox,name=Technique,sibling=theorem]{technique}
+    \declaretheorem[style=thmyellowbox,name=Observation,sibling=theorem,numberwithin=problem]{observation}
+    % Proof
+        \declaretheorem[
+            style=thmorangebox,
+            name=Proof,
+            numbered=no
+        ]{pf}
+% Numbering
+    \numberwithin{equation}{subsection}
+    \numberwithin{section}{part}
+    \numberwithin{paragraph}{subsubsection}
+    \numberwithin{subsubsection}{section}
+% Text Hacks
+    \let\mathnormal\textnormal
+    \let \textnormal \sffamily
+    \let\mathsc\textsc
+    \let\mathbf\textbf
+    \let\mathit\textit
+    \DeclareMathAlphabet{\mathsf}{OT1}{pag}{m}{n}
+% Section Hacks
+    % Part
+        \renewcommand\part[2]{
+            \newpage 
+            \phantomsection
+            \vspace*{\fill}
+                \begin{center}
+                    \stepcounter{part}
+                    \textcolor{RedViolet}{\textbf{\HUGE\Roman{part}}}
+                    \addcontentsline{toc}{section}{\protect\numberline{\Roman{part}}{#2}}
+                \end{center}
+                \begin{center}
+                    \Large \textcolor{RawSienna}{\textbf{#1}} 
+                \end{center}
+            \vspace*{\fill}
+            \newpage
+        }
+    % Section
+        \renewcommand\section[2]{
+            \newpage 
+            \begin{center}
+                \stepcounter{section} 
+                \LARGE \textcolor{Blue}{\textbf{\thesection}} 
+                \Large \textcolor{RoyalPurple}{\textbf{#1}} 
+                \phantomsection
+                \addcontentsline{toc}{subsection}{\protect\numberline{\thesection}{#2}}
+                \numberwithin{equation}{section}
+            \end{center}
+        }
+    % Subsection
+        \renewcommand\subsection[2]{
+            \newpage 
+            \begin{center}
+                \stepcounter{subsection} 
+                \Large \textcolor{OliveGreen}{\textbf{\thesubsection}} 
+                \large \textcolor{ForestGreen}{\textbf{#1}} 
+                \phantomsection
+                \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsection}{#2}}
+                \numberwithin{equation}{subsection}
+            \end{center}
+        }
+    % Subsubsection
+    \numberwithin{subsubsection}{subsection}
+        \renewcommand\subsubsection[2]{
+            \newpage 
+            \begin{center}
+                \numberwithin{equation}{subsubsection}
+                \stepcounter{subsubsection} 
+                \Large \textcolor{Bittersweet}{\textbf{\thesubsubsection}} 
+                \large \textcolor{BurntOrange}{\textbf{#1}} 
+                \numberwithin{equation}{subsubsection}
+            \end{center}
+        }
+% paragraph hacks for infinite level
+    \let\stdparagraph\paragraph
+    \let\stdsubparagraph\subparagraph
+    \renewcommand\paragraph{\sffamily\stdparagraph\hfill\break}
+    \renewcommand\subparagraph{\sffamily\stdsubparagraph\hfill\break}
+    \newcounter{subsubparagraph}[subparagraph]
+    \renewcommand\thesubsubparagraph{
+    \thesubparagraph.\@arabic\c@subsubparagraph}
+    \newcommand\subsubparagraph{
+    \@startsection{subsubparagraph}    % counter
+        {6}                              % level
+        {\parindent}                     % indent
+        {3.25ex \@plus 1ex \@minus .2ex} % beforeskip
+        {-1em}                           % afterskip
+        {\normalfont\normalsize\bfseries}}
+    % \newcommand\l@subsubparagraph{\@dottedtocline{6}{10em}{5em}}
+    \newcommand{\subsubparagraphmark}[1]{}
+% % USAMTS
+%     \usepackage{fancyhdr}
+%     %% Pagestyle setup
+%     \chead{
+%         \hfill \break \hfill \break 
+%         \textbf{\textcolor{Blue}{Problem \thesection}, \textcolor{RedViolet}{Round \thepart}} \\
+%         \textcolor{ForestGreen}{Section \thesubsection}
+%     }
+%     \cfoot{\textbf{USAMTS Year 37} \\ (User)name Garud Shah, ID 41496 \\ Page \thepage}
