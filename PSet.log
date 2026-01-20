@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.6.21)  20 JAN 2026 13:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.6.21)  20 JAN 2026 13:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1467,7 +1467,7 @@ L3 programming layer <2020/03/25>
 Here is how much of TeX's memory you used:
  32766 strings out of 467886
  637648 string characters out of 5434039
- 1253533 words of memory out of 5000000
+ 1253534 words of memory out of 5000000
  60562 multiletter control sequences out of 15000+600000
  674467 words of font info for 225 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1481,7 +1481,7 @@ al/texlive/2025/texmf-dist/fonts/type1/public/fpl/fplrc8a.pfb></usr/local/texli
 ve/2025/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2025
 /texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2025/texmf-
 dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on PSet.pdf (9 pages, 115702 bytes).
+Output written on PSet.pdf (9 pages, 115896 bytes).
 PDF statistics:
  141 PDF objects out of 1000 (max. 8388607)
  110 compressed objects within 2 object streams
