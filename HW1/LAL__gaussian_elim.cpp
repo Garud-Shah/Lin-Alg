@@ -407,18 +407,39 @@ string Gaussian_Solve(matrix& M, vec& post_transform){ // RREF form can be handl
     cout << "\n\n";
     return log;
 }
+vector<frac> to_frc(vector<long long int> integers){
+    vector<frac> out;
+    for (auto i: integers){
+        out.push_back(frac(i));
+    }
+    return out;
+}
+vector<frac> to_frc(vector<frac> f){
+    return f;
+}
 int main(){
-    int rws = 3;
-    int cls = 2;
-    // 3 rows 2 cols
-    vector<frac> m1 = {
-        frac(2), frac(1),
-        frac(1), frac(2),
-        frac(-2), frac(2)
-    };
-    vector<frac> output = {frac(0), frac(3), frac(6)};
-    matrix mat = matrix(m1, rws, cls);
-    vec vc = vec(output);
+    // ----------------------------------------------
+    //             INPUT SECTION BEGINS
+    // ----------------------------------------------
+        int rws = 4;
+        int cls = 4;
+        vector<frac> m1 = {
+            frac(1), frac(2), frac(-5), frac(-1),
+            frac(-2), frac(-2), frac(6), frac(-2),
+            frac(1), frac(0), frac(-1), frac(9),
+            frac(0), frac(-1), frac(2), frac(-1)
+        };
+        vector<frac> output = {
+            frac(-3) ,
+            frac(-4),
+            frac(-7),
+            frac(4)
+        };
+    // ----------------------------------------------
+    //              INPUT SECTION ENDS
+    // ----------------------------------------------
+    matrix mat = matrix(to_frc(m1), rws, cls);
+    vec vc = vec(to_frc(output));
     cout << "\n";
     cout << "\\left[\\begin{array}{";
     for (int i=0; i<mat.cl(); i++){
