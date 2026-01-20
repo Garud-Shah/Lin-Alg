@@ -385,7 +385,7 @@ string Gaussian_Solve(matrix& M, vec& post_transform){ // RREF form can be handl
                 frac scale_factor = frac(-1)*M.get_elem(i, col_to_process);
                 post_transform.add_scaled_row_to_row(row_to_process, i, scale_factor);
                 M.add_scaled_row_to_row(row_to_process, i, scale_factor);
-                string log_add = "Added $"+scale_factor.get_str()+"\\cdot R_"+to_string(row_to_process+1)+ "$ to $R_"+to_string(i)+"$";
+                string log_add = "Added $"+scale_factor.get_str()+"\\cdot R_"+to_string(row_to_process+1)+ "$ to $R_"+to_string(i+1)+"$";
                 log += (log_add+"\\\\\n");
             }
             row_to_process++; col_to_process++;
@@ -421,19 +421,17 @@ int main(){
     // ----------------------------------------------
     //             INPUT SECTION BEGINS
     // ----------------------------------------------
-        int rws = 4;
-        int cls = 4;
+        int rws = 3;
+        int cls = 2;
         vector<frac> m1 = {
-            frac(1), frac(2), frac(-5), frac(-1),
-            frac(-2), frac(-2), frac(6), frac(-2),
-            frac(1), frac(0), frac(-1), frac(9),
-            frac(0), frac(-1), frac(2), frac(-1)
+            frac(2) , frac(1),
+            frac(1) , frac(2),
+            frac(-2), frac(2)
         };
         vector<frac> output = {
-            frac(-3) ,
-            frac(-4),
-            frac(-7),
-            frac(4)
+            frac(0),
+            frac(3),
+            frac(6)
         };
     // ----------------------------------------------
     //              INPUT SECTION ENDS
