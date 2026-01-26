@@ -1,0 +1,9 @@
+\contentsline {section}{\numberline {I}{Matrices And Vectors}}{3}{section*.1}%
+\contentsline {subsection}{\numberline {I.1}{Gaussian Elimination And Matrices}}{4}{section*.2}%
+\contentsline {subsubsection}{\numberline {I.1.1}{I'm A Lazy Bum}}{5}{section*.3}%
+\contentsline {subsubsection}{\numberline {I.1.2}{First Things First}}{6}{section*.4}%
+\contentsline {subsubsection}{\numberline {I.1.3}{Abstract Algebra School}}{8}{section*.5}%
+\contentsline {subsubsection}{\numberline {I.1.4}{The \textit {Regular} Algebra I Returns}}{10}{section*.6}%
+\contentsline {subsection}{\numberline {I.2}{Bases And Planes}}{11}{section*.7}%
+\contentsline {section}{\numberline {II}{The Determinant}}{12}{section*.8}%
+\contentsline {section}{\numberline {III}{More Algorithms!}}{13}{section*.9}%

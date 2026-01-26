@@ -1,0 +1,163 @@
+\documentclass{scrartcl}
+\usepackage[osf,sc]{mathpazo}
+\usepackage{style}
+\title{Linear Algebra: The Program}
+\author{Garud Shah}
+\date{January 12th, 2026 - \today}
+\begin{document}
+\maketitle \newpage
+{\hypersetup{linkcolor=black} \tableofcontents} \newpage 
+\part{Matrices And Vectors}{Matrices And Vectors}
+    \section{Gaussian Elimination And Matrices}{Gaussian Elimination And Matrices}
+        \subsection{I'm A Lazy Bum}{I'm A Lazy Bum}
+            You're enrolled in your school's Algebra 1 or Alg-2 class.
+            You are \textit{incredibly} bored, but you have a B in the class. Why? You \textit{cannot
+            for the sake of your life} solve a system of 3 linear equations without sillying the arithmetic. 
+            So, instead of enrolling in your schools MathCounts program, you decide to \textit{code away your
+            problems}. In the process, you take more time than checking your work would have taken anyway. \\~\\
+            Well, you don't know \textit{that} yet - so you start out and OH MY GOSH WHERE IN THE WORLD DO
+            WE POSSIBLY START?!
+        \subsection{First Things First}{First Things First}
+            I will ignore approximately 300 lines of code that were written as a framework for what comes next.
+            The first thing you were told to do when you enrolled in your Algebra class was: `Try to eliminate variables!'
+            \begin{remark}[If you know fields.]
+                Everything I am about to say will apply over a general field $F$. We will focus
+                of $F = \QQ, \RR, \CC, \FF_p$ in this textbook. 
+            \end{remark}
+            Now, there is an obvious way to do this, but let's get organized first!
+            We will organize all information that's relevant into a \textit{matrix}:
+            \begin{definition}
+                A matrix $M$ is an $m \times n$ grid of numbers.
+            \end{definition}
+            \begin{definition}[This is what we in the buisness call foreshadowing...]
+                A matrix $M$ is any $F$-linear transformation $\tau: X_F \rightarrow Y_F$ where
+                $X_F, Y_F$ are $F$-modules.
+            \end{definition}
+            Wait, what was that? (cue Abstract Algebra noises) \\~\\
+            Let's ignore that second definition now. Note that systems of linear equations are really just \textit{
+                fancy ways to write matrices. \\~\\
+            } 
+            Why? Well, it's simple: say we have a system of $x$ linear equations over $y$ variables.
+            Say the $i$th equation is given by the following:
+            \begin{align}
+                \sum_{j=1}^y a_{ij} = b_k.
+            \end{align}
+            Note that we can let the $(b_k)$ form a \textit{vector} that is \textit{coupled} with the matrix. What do we mean
+            by associated? Good question. We'll worry about that more when we get to the coding. (Yes, this is related to
+            the abstract algebra definition of a matrix.) For now, we can define the following:
+            \begin{definition}
+                The \textit{associated matrix} of a system of linear equations $\sigma$ is given by,
+                if the $y$th of $x$ linear equations is equivalent to:
+                \begin{align}
+                    \sum_{j=1}^y a_{ij} = b_k,
+                \end{align}
+                the matrix with $M[i][j] = a_{ij}$. We denote $M_{ij} := M[i][j]$. \\~\\
+                The associated vector of the system of linear equations is given by:
+                \begin{align}
+                    v[k] = b_k.
+                \end{align}
+                This vector $v$ is coupled with $M$.
+            \end{definition}
+        \subsection{Abstract Algebra School}{Abstract Algebra School}
+            \begin{definition}
+                A $F$-module $\mu$ is defined by an operation $\times: \mu \times F \rightarrow \mu$ and
+                $+: \mu^2 \rightarrow \mu$ with $+$ forming an Abelian group over $\mu$ and
+                $\times$ being associative and distributing over $+$.
+            \end{definition}
+            \begin{definition}
+                A function $\tau: X_F \rightarrow Y_F$ where $X_F, Y_F$ are $F$-modules is \textit{linear} if:
+                \begin{align}
+                    \tau(x_1 + x_2) &= \tau(x_1) + \tau(x_2) \\
+                    \tau(kx_1) &= k \tau(x_1), 
+                \end{align}
+                for all $k \in F$, $x_1, x_2 \in X_F$.
+            \end{definition}
+            \begin{definition}
+                A matrix $M$ is any $F$-linear transformation $\tau: X_F \rightarrow Y_F$ where
+                $X_F, Y_F$ are $F$-modules.
+            \end{definition}
+            \begin{theorem}
+                There is a unique natural map fixing a basis $\beta$ between the $m \times n$ array matrices and $F$-linear transformations $F^m \rightarrow F^n$.
+            \end{theorem}
+            \begin{pf}
+                We'll get there. We need to be able to define a natural map first,
+                and to do that, we need to be able to define a basis (literally mentioned in the theorem statement!).
+            \end{pf}
+            \begin{definition}
+                The \textit{addition} of two matrices $M_1: X_F \rightarrow Y_F$ and $M_2: X_F \rightarrow Y_F$
+                is given by $M_+: M_{+}(x) := M_1(x) + M_2(x)$.
+            \end{definition}
+            \begin{definition}
+                The \textit{multiplication} of a matrix $M: X_F \rightarrow Y_F$ and $f \in F$
+                is given by $M_\times: M_{\times}(x) := M\mu(x)$.
+            \end{definition}
+            \begin{definition}
+                The \textit{canonical matrix embedding} of an $F$-module $\mu$ is given by $E: \mu \rightarrow (F \rightarrow \mu)$
+                sending $x \in \mu$ to the function:
+                \begin{align}
+                    E_x(f) &= fx.
+                \end{align}
+                If a vector is ever needed to be treated as a matrix, this embedding is used to make the vector 
+                act like a matrix.
+            \end{definition}
+            \begin{theorem}
+                Matrices $M_{XY}: X_F \rightarrow Y_F$ form a module.
+            \end{theorem}
+            \begin{pf}
+                Follows directly from module axioms.
+            \end{pf}
+            \begin{definition}
+                For an $F$-module $\Phi_1: \varphi \rightarrow \phi_1$, and another $F$-module given by the matrices $\Phi_2: \varphi \rightarrow \varphi_2$,
+                two elements in $\Phi_1$ and $\Phi_2$ are said to be associated so that if via a linear transformation
+                $\Phi_1 \rightarrow A\Phi_1 = \Phi_1'$, we automatically must send $\Phi_2 \rightarrow A\Phi_2 = \Phi_2'$.
+            \end{definition}
+        \subsection{The \textit{Regular} Algebra I Returns}{The \textit{Regular} Algebra I Returns}
+            At last, we get to the code! We will consider our linear system $\sigma$ to be 
+            a coupled matrix $M$ and vector $v$. Here's the C++:
+\begin{lstlisting}
+void Gaussian_Solve(matrix& M, vec& post_transform){
+    int col_to_process = 0;
+    int row_to_process = 0;
+    while ((row_to_process < M.rw()) && (col_to_process < M.cl())){
+        // Get pivot element
+        if (row_to_process >= M.rw()){
+            break;
+        }
+        if (col_to_process >= M.cl()){
+            break;
+        }
+        if (M.get_elem(row_to_process, col_to_process) == frac(0)){
+            bool need_to_advance = true;
+            for (int i=(row_to_process+1); i<M.rw(); i++){
+                if (M.get_elem(i, col_to_process) != frac(0)){
+                    post_transform.swap_rows(i, row_to_process);
+                    M.swap_rows(i, row_to_process);
+                    need_to_advance = false;
+                    break;
+                }
+            }
+            if (need_to_advance){
+                col_to_process++;
+            }
+        } else { // Pivoting time!
+            frac sf = frac(1)/(M.get_elem(row_to_process, col_to_process));
+            M.scale_row(row_to_process, sf);
+            post_transform.scale_row(row_to_process, sf);
+            for (int i=0; i<M.rw(); i++){
+                if (i == row_to_process){
+                    continue;
+                }
+                frac scale_factor = frac(-1)*M.get_elem(i, col_to_process);
+                post_transform.add_scaled_row_to_row(row_to_process, i, scale_factor);
+                M.add_scaled_row_to_row(row_to_process, i, scale_factor);
+            }
+            row_to_process++; col_to_process++;
+        }
+    }
+}
+\end{lstlisting}            
+    \section{Bases And Planes}{Bases And Planes}
+\part{The Determinant}{The Determinant}
+
+\part{More Algorithms!}{More Algorithms!}
+\end{document}

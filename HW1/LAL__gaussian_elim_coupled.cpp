@@ -422,16 +422,14 @@ int main(){
     //             INPUT SECTION BEGINS
     // ----------------------------------------------
         int rws = 3;
-        int cls = 2;
-        vector<frac> m1 = {
-            frac(2) , frac(1),
-            frac(1) , frac(2),
-            frac(-2), frac(2)
+        int cls = 4;
+        vector<long long> m1 = {
+            0,0,1,0,
+            0,1,0,0,
+            1,1,1,1
         };
-        vector<frac> output = {
-            frac(0),
-            frac(3),
-            frac(6)
+        vector<long long> output = {
+            -1,3,2
         };
     // ----------------------------------------------
     //              INPUT SECTION ENDS
